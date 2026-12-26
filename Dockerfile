@@ -12,4 +12,4 @@ EXPOSE 8080
 # Stops at once if the key is missing, so the API is never left open.
 ENTRYPOINT ["/bin/sh", "-c", "if [ -z \"$LLAMA_API_KEY\" ]; then echo 'LLAMA_API_KEY is not set' >&2; exit 1; fi; exec /app/llama-server \"$@\"", "mivo"]
 
-CMD ["-m", "/models/mivo.gguf", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "2048", "--parallel", "1", "--threads", "4", "--reasoning", "off", "--no-ui"]
+CMD ["-m", "/models/mivo.gguf", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "4096", "--parallel", "1", "--threads", "4", "--reasoning", "off", "--no-ui"]
